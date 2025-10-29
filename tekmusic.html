@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TekMusic | Your Hub for Music, News, and Culture</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Tone.js for simulated sound effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom scrollbar for aesthetics */
+        body::-webkit-scrollbar { width: 8px; }
+        body::-webkit-scrollbar-track { background: #1f2937; }
+        body::-webkit-scrollbar-thumb { background: #4b5563; border-radius: 10px; }
+        body { font-family: 'Inter', sans-serif; }
+        .hero-background {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9)), 
+                              url('https://placehold.co/1200x600/111827/ffffff?text=TekMusic+Featured+Artist');
+            background-size: cover;
+            background-position: center;
+        }
+        .play-button {
+            transition: all 0.2s ease-in-out;
+        }
+        .play-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 20px rgba(79, 70, 229, 0.5);
+        }
+        .text-neon-blue {
+            color: #4f46e5;
+        }
+        .border-neon-blue {
+            border-color: #4f46e5;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+
+    <!-- Global State & Utility -->
+    <div id="status-message" class="fixed top-0 left-0 right-0 bg-yellow-500 text-gray-900 text-center py-2 z-50 transition-all duration-300 opacity-0 transform -translate-y-full"></div>
+
+    <!-- 1. Navigation Header -->
+    <header class="sticky top-0 z-40 bg-gray-900/95 backdrop-blur-sm shadow-xl border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="#" class="text-2xl font-extrabold text-neon-blue tracking-wider hover:text-white transition duration-300">
+                    Tek<span class="text-white">Music</span>
+                </a>
+                
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#music" class="text-gray-300 hover:text-neon-blue transition duration-300 font-medium">Music</a>
+                    <a href="#news" class="text-gray-300 hover:text-neon-blue transition duration-300 font-medium">TekNews</a>
+                    <a href="#blog" class="text-gray-300 hover:text-neon-blue transition duration-300 font-medium">Bloggers</a>
+                </nav>
+
+                <!-- Action Button -->
+                <button onclick="handleUploadClick()" class="bg-neon-blue hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg shadow-lg transition duration-300 flex items-center">
+                    <i data-lucide="upload" class="w-4 h-4 mr-2"></i>
+                    Upload Music
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- 2. Hero Section: Featured New Release -->
+        <section id="hero" class="hero-background bg-gray-800 rounded-2xl p-8 md:p-16 mb-20 shadow-2xl flex items-center justify-start min-h-[400px]">
+            <div class="max-w-2xl">
+                <span class="text-sm font-semibold text-neon-blue uppercase tracking-widest mb-2 block">Featured Release</span>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white leading-tight mb-4">
+                    The Pulse <br> of Tomorrow
+                </h1>
+                <p class="text-lg text-gray-300 mb-8">
+                    Discover 'Neon Echoes' by Artist X—the groundbreaking track setting the new standard for the electronic scene.
+                </p>
+                <div class="flex space-x-4">
+                    <button onclick="playSample()" class="play-button bg-white text-gray-900 font-bold py-3 px-8 rounded-full flex items-center shadow-2xl">
+                        <i data-lucide="play" class="w-5 h-5 mr-2"></i>
+                        Listen Now
+                    </button>
+                    <button onclick="downloadTrack()" class="bg-gray-700/50 backdrop-blur-sm text-white border border-gray-600 font-semibold py-3 px-8 rounded-full hover:bg-gray-700 transition duration-300 flex items-center">
+                        <i data-lucide="download" class="w-5 h-5 mr-2"></i>
+                        Download MP3
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Trending Music Grid -->
+        <section id="music" class="mb-20">
+            <div class="flex justify-between items-center mb-10">
+                <h2 class="text-4xl font-bold text-white">Trending Tracks</h2>
+                <a href="#" class="text-neon-blue hover:text-indigo-400 transition duration-300 flex items-center">
+                    View All
+                    <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Track Card 1 -->
+                <div class="bg-gray-800 rounded-xl overflow-hidden shadow-xl hover:shadow-neon-blue/20 transition duration-300 group">
+                    <div class="relative">
+                        <img src="https://placehold.co/400x400/374151/ffffff?text=Album+Art+1" alt="Album Art" class="w-full h-48 object-cover">
+                        <button onclick="playSample('Gravity Flow')" class="absolute inset-0 m-auto w-16 h-16 rounded-full bg-neon-blue/80 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300 play-button">
+                            <i data-lucide="play" class="w-8 h-8 text-white fill-white ml-1"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-white truncate">Gravity Flow</h3>
+                        <p class="text-sm text-gray-400 mb-3">By: SynthWave Prophet</p>
+                        <button onclick="downloadTrack()" class="w-full bg-gray-700 hover:bg-gray-600 text-xs text-white py-2 rounded-lg transition duration-200">
+                            Download Video (HD)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Track Card 2 -->
+                <div class="bg-gray-800 rounded-xl overflow-hidden shadow-xl hover:shadow-neon-blue/20 transition duration-300 group">
+                    <div class="relative">
+                        <img src="https://placehold.co/400x400/4f46e5/ffffff?text=Album+Art+2" alt="Album Art" class="w-full h-48 object-cover">
+                        <button onclick="playSample('City Lights')" class="absolute inset-0 m-auto w-16 h-16 rounded-full bg-neon-blue/80 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300 play-button">
+                            <i data-lucide="play" class="w-8 h-8 text-white fill-white ml-1"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-white truncate">City Lights</h3>
+                        <p class="text-sm text-gray-400 mb-3">By: DJ Tekno</p>
+                        <button onclick="downloadTrack()" class="w-full bg-gray-700 hover:bg-gray-600 text-xs text-white py-2 rounded-lg transition duration-200">
+                            Download Video (HD)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Track Card 3 -->
+                <div class="bg-gray-800 rounded-xl overflow-hidden shadow-xl hover:shadow-neon-blue/20 transition duration-300 group">
+                    <div class="relative">
+                        <img src="https://placehold.co/400x400/10b981/ffffff?text=Album+Art+3" alt="Album Art" class="w-full h-48 object-cover">
+                        <button onclick="playSample('Rhythmic Code')" class="absolute inset-0 m-auto w-16 h-16 rounded-full bg-neon-blue/80 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300 play-button">
+                            <i data-lucide="play" class="w-8 h-8 text-white fill-white ml-1"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-white truncate">Rhythmic Code</h3>
+                        <p class="text-sm text-gray-400 mb-3">By: Electro-Bytes</p>
+                        <button onclick="downloadTrack()" class="w-full bg-gray-700 hover:bg-gray-600 text-xs text-white py-2 rounded-lg transition duration-200">
+                            Download Song (WAV)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Track Card 4 -->
+                <div class="bg-gray-800 rounded-xl overflow-hidden shadow-xl hover:shadow-neon-blue/20 transition duration-300 group">
+                    <div class="relative">
+                        <img src="https://placehold.co/400x400/f59e0b/ffffff?text=Album+Art+4" alt="Album Art" class="w-full h-48 object-cover">
+                        <button onclick="playSample('Future Vibe')" class="absolute inset-0 m-auto w-16 h-16 rounded-full bg-neon-blue/80 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300 play-button">
+                            <i data-lucide="play" class="w-8 h-8 text-white fill-white ml-1"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-white truncate">Future Vibe</h3>
+                        <p class="text-sm text-gray-400 mb-3">By: Lofi Lynx</p>
+                        <button onclick="downloadTrack()" class="w-full bg-gray-700 hover:bg-gray-600 text-xs text-white py-2 rounded-lg transition duration-200">
+                            Download Song (WAV)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Latest TekNews & Bloggers Section -->
+        <section id="news" class="mb-20">
+            <div class="flex justify-between items-center mb-10">
+                <h2 class="text-4xl font-bold text-white">Latest TekNews & Bloggers</h2>
+                <a href="#blog" class="text-neon-blue hover:text-indigo-400 transition duration-300 flex items-center">
+                    Read More Articles
+                    <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- News Article 1 -->
+                <article class="bg-gray-800 rounded-xl overflow-hidden shadow-xl">
+                    <img src="https://placehold.co/600x300/1f2937/ffffff?text=Industry+News" alt="News Image" class="w-full h-40 object-cover">
+                    <div class="p-6">
+                        <span class="text-xs font-semibold text-neon-blue uppercase">Industry News</span>
+                        <h3 class="text-xl font-semibold text-white mt-2 mb-3 leading-snug hover:text-neon-blue cursor-pointer transition duration-300">
+                            Streaming Royalties See Record Highs in Q4 
+                        </h3>
+                        <p class="text-gray-400 text-sm">
+                            A deep dive into the latest quarterly reports shows significant gains for independent artists.
+                        </p>
+                    </div>
+                </article>
+                
+                <!-- Blog Article 2 -->
+                <article class="bg-gray-800 rounded-xl overflow-hidden shadow-xl">
+                    <img src="https://placehold.co/600x300/374151/ffffff?text=Artist+Feature" alt="Artist Feature Image" class="w-full h-40 object-cover">
+                    <div class="p-6">
+                        <span class="text-xs font-semibold text-neon-blue uppercase">Artist Spotlight</span>
+                        <h3 class="text-xl font-semibold text-white mt-2 mb-3 leading-snug hover:text-neon-blue cursor-pointer transition duration-300">
+                            How 'Lofi Lynx' Mastered the Art of Chill-Hop
+                        </h3>
+                        <p class="text-gray-400 text-sm">
+                            Exclusive interview with Lofi Lynx on production, inspiration, and building a global community.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Video News 3 -->
+                <article class="bg-gray-800 rounded-xl overflow-hidden shadow-xl">
+                    <img src="https://placehold.co/600x300/4f46e5/ffffff?text=Video+Review" alt="Video Review Image" class="w-full h-40 object-cover">
+                    <div class="p-6">
+                        <span class="text-xs font-semibold text-neon-blue uppercase">Video Reviews</span>
+                        <h3 class="text-xl font-semibold text-white mt-2 mb-3 leading-snug hover:text-neon-blue cursor-pointer transition duration-300">
+                            Top 5 Must-Watch Music Videos of the Month
+                        </h3>
+                        <p class="text-gray-400 text-sm">
+                            Our critics break down the most visually stunning and creative music videos released in October.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+        
+        <!-- 5. Call to Action: Upload & Community -->
+        <section id="upload" class="bg-gray-800 rounded-2xl p-12 text-center shadow-2xl border border-neon-blue/50">
+            <h2 class="text-4xl font-extrabold text-white mb-4">Join the TekMusic Community</h2>
+            <p class="text-gray-300 text-lg max-w-3xl mx-auto mb-8">
+                Are you an artist, blogger, or videographer? Upload your work and reach thousands of dedicated music fans today.
+            </p>
+            <button onclick="handleUploadClick()" class="bg-green-500 hover:bg-green-600 text-gray-900 font-bold py-4 px-10 rounded-full text-lg shadow-xl transition duration-300 transform hover:scale-[1.02] flex items-center justify-center mx-auto">
+                <i data-lucide="upload-cloud" class="w-6 h-6 mr-3"></i>
+                Start Uploading Now
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Discover</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-neon-blue">New Releases</a></li>
+                        <li><a href="#" class="hover:text-neon-blue">TekMusic Charts</a></li>
+                        <li><a href="#" class="hover:text-neon-blue">Playlists</a></li>
+                        <li><a href="#" class="hover:text-neon-blue">Videos & Clips</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Community</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-neon-blue">Blogger Profiles</a></li>
+                        <li><a href="#" class="hover:text-neon-blue">Artist Hub</a></li>
+                        <li><a href="#" class="hover:text-neon-blue">Forums</a></li>
+                        <li><a href="#" class="hover:text-neon-blue">Events</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">TekMusic</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-neon-blue">About Us</a></li>
+                        <li><a href="#" class="hover:text-neon-blue">Careers</a></li>
+                        <li><a href="#" class="hover:text-neon-blue">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-neon-blue">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Follow Us</h4>
+                    <div class="flex space-x-4 text-gray-400">
+                        <a href="#" class="hover:text-neon-blue"><i data-lucide="instagram" class="w-6 h-6"></i></a>
+                        <a href="#" class="hover:text-neon-blue"><i data-lucide="twitter" class="w-6 h-6"></i></a>
+                        <a href="#" class="hover:text-neon-blue"><i data-lucide="facebook" class="w-6 h-6"></i></a>
+                        <a href="#" class="hover:text-neon-blue"><i data-lucide="youtube" class="w-6 h-6"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-10 pt-8 border-t border-gray-800 text-center">
+                <p class="text-sm text-gray-500">&copy; 2025 TekMusic, Inc. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // ------------------------------------------------
+        // STATUS MESSAGE UTILITY (replaces alert/confirm)
+        // ------------------------------------------------
+        const statusEl = document.getElementById('status-message');
+
+        /**
+         * Shows a temporary status message to the user.
+         * @param {string} message - The message to display.
+         * @param {string} type - 'success', 'error', 'info'.
+         */
+        function showStatus(message, type = 'info') {
+            statusEl.textContent = message;
+            statusEl.className = 'fixed top-0 left-0 right-0 text-gray-900 text-center py-3 z-50 transition-all duration-300';
+            
+            let colorClass = 'bg-yellow-500'; // Default info
+            if (type === 'success') colorClass = 'bg-green-500';
+            if (type === 'error') colorClass = 'bg-red-500';
+
+            statusEl.classList.add(colorClass);
+            statusEl.classList.add('translate-y-0');
+            statusEl.classList.remove('opacity-0', '-translate-y-full');
+
+            setTimeout(() => {
+                statusEl.classList.add('opacity-0', '-translate-y-full');
+                statusEl.classList.remove('translate-y-0');
+            }, 3000); // Message disappears after 3 seconds
+        }
+        
+        // ------------------------------------------------
+        // INTERACTIVE FUNCTIONS
+        // ------------------------------------------------
+
+        // 1. Audio Playback Simulation (using Tone.js)
+        // Set up a simple synth for feedback
+        const synth = new Tone.MembraneSynth().toDestination();
+        const pitchShift = new Tone.PitchShift().toDestination();
+        synth.connect(pitchShift);
+
+        // Simple function to play a sound and show feedback
+        function playSample(trackName = 'Featured Track') {
+            // Ensure audio context is started (required for browsers)
+            if (Tone.context.state !== 'running') {
+                Tone.start();
+            }
+
+            // Simple tone effect (A low key drum sound with pitch change)
+            synth.triggerAttackRelease("C2", "8n");
+            pitchShift.pitch = Math.random() * 5 - 2.5; // Random pitch variation
+
+            showStatus(`Playing sample of "${trackName}"!`, 'success');
+        }
+
+        // 2. Download Simulation
+        function downloadTrack() {
+            showStatus('Preparing download... (Functionality simulated)', 'info');
+            // Simulate the delay of a download starting
+            setTimeout(() => {
+                showStatus('Download started! Check your downloads folder.', 'success');
+            }, 1000);
+        }
+
+        // 3. Upload Music Action
+        function handleUploadClick() {
+            showStatus('Opening the Artist Upload Portal. (Requires user authentication and file storage)', 'info');
+            // In a real application, this would open a modal for file selection
+            // and require Firebase Storage/Firestore setup for persistence.
+        }
+
+        // Optional: Smooth scrolling for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                document.querySelector(targetId).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

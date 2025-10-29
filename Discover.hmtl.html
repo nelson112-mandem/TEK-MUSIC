@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Discovery & Download Center</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind to use the Inter font -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117; /* Dark background */
+            color: #c9d1d9; /* Light text */
+        }
+        /* Custom scrollbar for aesthetics */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #30363d;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background-color: #161b22;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Main Application Container -->
+    <div id="app" class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- Header and Navigation -->
+        <header class="flex flex-col sm:flex-row justify-between items-center bg-[#161b22] p-4 rounded-xl shadow-2xl mb-8 sticky top-4 z-10">
+            <h1 class="text-3xl font-extrabold text-[#58a6ff] tracking-tight mb-4 sm:mb-0">
+                Audio Stream Hub
+            </h1>
+            <nav class="flex space-x-3 sm:space-x-4">
+                <button id="nav-library" data-view="library" class="nav-btn bg-[#58a6ff] text-gray-900 font-semibold py-2 px-4 rounded-lg transition duration-200 hover:bg-opacity-80 shadow-md">
+                    Song Library
+                </button>
+                <button id="nav-download" data-view="download" class="nav-btn bg-[#238636] text-white font-semibold py-2 px-4 rounded-lg transition duration-200 hover:bg-opacity-80 shadow-md">
+                    Download Center
+                </button>
+            </nav>
+        </header>
+
+        <!-- Main Content Views -->
+        <main class="custom-scrollbar">
+
+            <!-- 1. Song Library View -->
+            <section id="library-view" class="view-content">
+                <h2 class="text-2xl sm:text-3xl font-bold mb-6 text-white">Discover Music by Artist</h2>
+
+                <!-- Artist Filter Panel -->
+                <div id="artist-filter-panel" class="bg-[#161b22] p-4 rounded-lg shadow-inner mb-8">
+                    <p class="text-lg font-medium mb-3 text-[#c9d1d9]">Filter Artists:</p>
+                    <div id="artist-buttons" class="flex flex-wrap gap-2 sm:gap-3">
+                        <!-- Artist buttons will be injected here by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Song Grid -->
+                <div id="song-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- Song cards will be injected here by JavaScript -->
+                </div>
+            </section>
+
+            <!-- 2. Download Center View -->
+            <section id="download-view" class="view-content hidden">
+                <h2 class="text-2xl sm:text-3xl font-bold mb-6 text-white">High-Quality Download Center</h2>
+                <div class="bg-[#161b22] p-6 rounded-lg shadow-xl space-y-6">
+                    <p class="text-lg text-gray-400">
+                        This section provides access to full-quality audio packages for licensing or advanced use.
+                    </p>
+
+                    <!-- Download Package 1 -->
+                    <div class="p-4 bg-[#21262d] rounded-lg border border-gray-700 flex justify-between items-center">
+                        <div>
+                            <h3 class="text-xl font-semibold text-[#58a6ff]">Monthly Featured Package (FLAC)</h3>
+                            <p class="text-sm text-gray-400">All new releases from the last 30 days. Includes metadata.</p>
+                        </div>
+                        <a href="#" class="text-white bg-[#238636] py-2 px-4 rounded-full text-sm font-medium hover:bg-opacity-90 transition duration-150">
+                            Download (8.5 GB)
+                        </a>
+                    </div>
+
+                    <!-- Download Package 2 -->
+                    <div class="p-4 bg-[#21262d] rounded-lg border border-gray-700 flex justify-between items-center">
+                        <div>
+                            <h3 class="text-xl font-semibold text-white">Classic Rock Collection (MP3 320kbps)</h3>
+                            <p class="text-sm text-gray-400">The 100 most popular tracks of the decade.</p>
+                        </div>
+                        <a href="#" class="text-white bg-gray-600 py-2 px-4 rounded-full text-sm font-medium hover:bg-gray-700 transition duration-150">
+                            Download (2.1 GB)
+                        </a>
+                    </div>
+
+                    <!-- Contact Information for Licensing -->
+                    <div class="pt-4 border-t border-gray-700 text-center">
+                        <p class="text-sm text-gray-500">For commercial licensing inquiries, please contact <a href="mailto:licensing@audiohub.com" class="text-[#58a6ff] hover:underline">licensing@audiohub.com</a>.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // --- DATA SETUP ---
+        const allSongs = [
+            { id: 1, title: "Eternal Echo", artist: "The Pulsars", genre: "Ambient" },
+            { id: 2, title: "City Lights", artist: "Synthwave Dreamer", genre: "Synthwave" },
+            { id: 3, title: "Rhythm of the Night", artist: "Jazzy Jams Inc.", genre: "Jazz" },
+            { id: 4, title: "Volcano", artist: "Rock Titans", genre: "Hard Rock" },
+            { id: 5, title: "Starlight Drift", artist: "The Pulsars", genre: "Ambient" },
+            { id: 6, title: "Neon Skyline", artist: "Synthwave Dreamer", genre: "Synthwave" },
+            { id: 7, title: "The Groove Train", artist: "Jazzy Jams Inc.", genre: "Funk" },
+            { id: 8, title: "Iron Heart", artist: "Rock Titans", genre: "Metal" },
+            { id: 9, title: "Morning Dew", artist: "The Pulsars", genre: "Chillout" },
+            { id: 10, title: "Future Highway", artist: "Synthwave Dreamer", genre: "Electronic" },
+        ];
+
+        // Extract unique artists and add an 'All Artists' filter
+        const allArtists = ["All Artists", ...new Set(allSongs.map(song => song.artist))];
+        let currentArtistFilter = "All Artists";
+        let currentView = "library";
+
+        // --- DOM REFERENCES ---
+        const libraryView = document.getElementById('library-view');
+        const downloadView = document.getElementById('download-view');
+        const artistButtonsContainer = document.getElementById('artist-buttons');
+        const songGrid = document.getElementById('song-grid');
+        const navButtons = document.querySelectorAll('.nav-btn');
+
+
+        // --- RENDERING FUNCTIONS ---
+
+        /**
+         * Renders a single song card HTML string.
+         * @param {object} song - The song object.
+         */
+        function renderSongCard(song) {
+            return `
+                <div class="bg-[#21262d] p-5 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-1">
+                    <h3 class="text-xl font-bold text-white mb-2">${song.title}</h3>
+                    <p class="text-base text-[#58a6ff] mb-3 font-medium">${song.artist}</p>
+                    <p class="text-sm text-gray-400 mb-4">Genre: ${song.genre}</p>
+                    <button class="w-full bg-[#58a6ff] text-gray-900 py-2 rounded-lg text-sm font-semibold hover:bg-opacity-80 transition duration-150">
+                        Listen Now
+                    </button>
+                </div>
+            `;
+        }
+
+        /**
+         * Renders the artist filter buttons.
+         */
+        function renderArtistFilters() {
+            artistButtonsContainer.innerHTML = allArtists.map(artist => {
+                const isActive = artist === currentArtistFilter;
+                const baseClasses = "py-2 px-4 rounded-full text-sm font-medium transition duration-150 cursor-pointer";
+                const activeClasses = "bg-[#58a6ff] text-gray-900 shadow-lg ring-2 ring-[#58a6ff]";
+                const inactiveClasses = "bg-[#30363d] text-[#c9d1d9] hover:bg-[#404a56]";
+
+                return `
+                    <button data-artist="${artist}" class="${baseClasses} ${isActive ? activeClasses : inactiveClasses}">
+                        ${artist}
+                    </button>
+                `;
+            }).join('');
+
+            // Add event listeners to the new buttons
+            artistButtonsContainer.querySelectorAll('button').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    setArtistFilter(e.target.dataset.artist);
+                });
+            });
+        }
+
+        /**
+         * Filters songs and renders the grid.
+         */
+        function renderSongGrid() {
+            const filteredSongs = allSongs.filter(song =>
+                currentArtistFilter === "All Artists" || song.artist === currentArtistFilter
+            );
+
+            if (filteredSongs.length === 0) {
+                songGrid.innerHTML = `
+                    <p class="col-span-full text-center text-lg text-gray-500 p-8">
+                        No songs found for ${currentArtistFilter}.
+                    </p>
+                `;
+            } else {
+                songGrid.innerHTML = filteredSongs.map(renderSongCard).join('');
+            }
+        }
+
+
+        // --- STATE MANAGEMENT FUNCTIONS ---
+
+        /**
+         * Sets the active artist filter and updates the UI.
+         * @param {string} artist - The artist name to filter by.
+         */
+        function setArtistFilter(artist) {
+            currentArtistFilter = artist;
+            // Re-render filters to show active state
+            renderArtistFilters();
+            // Re-render song grid with new filter
+            renderSongGrid();
+        }
+
+        /**
+         * Switches the active view (Library or Download).
+         * @param {string} viewName - 'library' or 'download'.
+         */
+        function switchView(viewName) {
+            currentView = viewName;
+
+            // Hide all views
+            libraryView.classList.add('hidden');
+            downloadView.classList.add('hidden');
+
+            // Show the selected view
+            if (viewName === 'library') {
+                libraryView.classList.remove('hidden');
+            } else if (viewName === 'download') {
+                downloadView.classList.remove('hidden');
+            }
+
+            // Update navigation button styles
+            navButtons.forEach(btn => {
+                btn.classList.remove('bg-[#58a6ff]', 'text-gray-900', 'bg-[#238636]', 'text-white');
+                if (btn.dataset.view === 'library') {
+                    if (viewName === 'library') {
+                        btn.classList.add('bg-[#58a6ff]', 'text-gray-900');
+                    } else {
+                        btn.classList.add('bg-[#30363d]', 'text-white', 'hover:bg-[#404a56]');
+                    }
+                } else if (btn.dataset.view === 'download') {
+                    if (viewName === 'download') {
+                        btn.classList.add('bg-[#238636]', 'text-white');
+                    } else {
+                        btn.classList.add('bg-[#30363d]', 'text-white', 'hover:bg-[#404a56]');
+                    }
+                }
+            });
+        }
+
+
+        // --- INITIALIZATION ---
+
+        function init() {
+            // 1. Setup navigation event listeners
+            navButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const view = e.target.dataset.view;
+                    if (view) {
+                        switchView(view);
+                    }
+                });
+            });
+
+            // 2. Initial render of the Library View components
+            renderArtistFilters();
+            renderSongGrid();
+
+            // 3. Set initial view
+            switchView('library');
+        }
+
+        // Run initialization when the window loads
+        window.onload = init;
+
+    </script>
+</body>
+</html>
